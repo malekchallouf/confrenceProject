@@ -6,8 +6,8 @@
 <div class="container" style="display:flex;flex-wrap: wrap;gap: 20px;">
 	@for(conf of search();track conf.id) {
     @if(conf.nbPlaces>0){
-		<div class="card" style="width: 18rem;">
-			<!-- Property Binding [src]-->
+		<!--<div class="card" style="width: 18rem;">
+
 			<img [src]="conf.imageUrl" class="card-img-top" alt="...">
 			<div class="card-body">
 				<h5 class="card-title">{{ conf.titre | uppercase }}</h5>
@@ -15,7 +15,8 @@
 				<p class="card-text">{{ conf.date | date:'dd/MM/yyyy' }}</p>
 				<a href="#" class="btn btn-primary" (click)="addToFavorite(conf)">Add to Favorites</a>
 			</div>
-		</div>
+		</div>-->
+      <app-card [confCard]="conf" (addFav)="addToFavorites($event)" (addLike)="liker($event)"></app-card>
 	}
   } @empty {
     <p>Aucune conférence disponible.</p>
@@ -23,8 +24,10 @@
 </div>
 <div>
   <ul>
-    @for(fconf of favoriteListe(); track fconf.id){
-      <li>{{fconf.titre}}</li>
+    @for (fconf of favoritesListe(); track fconf.id) {
+      <app-favorite [confFav]="fconf"></app-favorite>
+    } @empty {
+      <p>Aucune conférence favorite.</p>
     }
   </ul>
 

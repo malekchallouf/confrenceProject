@@ -1,11 +1,13 @@
 import { Component, signal } from '@angular/core';
+import { Card } from '../card/card';
+import { Favorite } from '../favorite/favorite';
 import { Conference } from '../../models/conference';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-conferencelist',
-  imports: [CommonModule,FormsModule],
+    imports: [CommonModule, FormsModule, Card, Favorite],
   templateUrl: './conferencelist.html',
   styleUrl: './conferencelist.css',
 })
@@ -19,7 +21,7 @@ export class Conferencelist {
   searchItem=""
   title: string = 'Liste des conférences';
   //favoriteListe: Conference[] = [];
-  favoriteListe=signal<Conference[]>([]);
+  favoritesListe = signal<Conference[]>([]);
   confList= signal<Conference[]>( [
     {
       id: 1,
@@ -71,16 +73,21 @@ export class Conferencelist {
     },
   ]);
 
-  addToFavorite(conf: Conference) {
-    if (this.favoriteListe().includes(conf)) {
-      return alert('la conference est deja dans fav');
+  addToFavorites(conf: Conference): void {
+    if (!this.favoritesListe().includes(conf)) {
+      this.favoritesListe().push(conf);
     } else {
-      this.favoriteListe().push(conf);
+      alert('Cette conférence est déjà dans vos favoris !');
     }
   }
   search(){
     return this.confList().filter(conf =>
       conf.titre.toLowerCase().includes(this.searchItem.toLowerCase())
+    );
+  }
+  liker(confId: number) {
+    this.confList.update(confs =>
+      confs.map(conf => conf.id === confId ? { ...conf, nbLikes: conf.nbLikes + 1 } : conf)
     );
   }
 
